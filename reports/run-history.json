@@ -2,564 +2,6 @@
   "created": "2026-06-04T15:02:50.064Z",
   "runs": [
     {
-      "runId": "2026-09-14T11-47-00",
-      "timestamp": "2026-09-14T11:53:09.830Z",
-      "durationMs": 687235,
-      "stats": {
-        "total": 316,
-        "passed": 254,
-        "failed": 21,
-        "flaky": 41,
-        "skipped": 0,
-        "passRate": "93.4%"
-      },
-      "failures": [
-        {
-          "testTitle": "TC053 - Cart behavior with maximum items (all 6 products added)",
-          "suiteName": "desktop/ui/saucedemo/tests/cart.spec.ts > Cart - Maximum Items",
-          "file": "desktop/ui/saucedemo/tests/cart.spec.ts",
-          "browser": "chromium",
-          "priority": "Unknown",
-          "verdict": "insufficient-evidence",
-          "confidence": "Medium",
-          "reasoning": "Cannot distinguish between test-defect (wrong selectors/flow), app-bug (cart not persisting items), or flaky (timing issue) without seeing the add-to-cart steps and page state.",
-          "suggestedAction": "Review the test trace/screenshots at line 249 to verify: (1) were all 6 add-to-cart actions successful before the assertion, (2) inspect the cart badge/DOM state, and (3) check for any console errors or cart clearing events.",
-          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m6\u001b[39m\nReceived: \u001b[31m0\u001b[39m"
-        },
-        {
-          "testTitle": "TC053 - Cart behavior with maximum items (all 6 products added)",
-          "suiteName": "desktop/ui/saucedemo/tests/cart.spec.ts > Cart - Maximum Items",
-          "file": "desktop/ui/saucedemo/tests/cart.spec.ts",
-          "browser": "webkit",
-          "priority": "Unknown",
-          "verdict": "insufficient-evidence",
-          "confidence": "Medium",
-          "reasoning": "The assertion failure (expected 6, got 0) indicates either the add-to-cart operations silently failed or the cart count retrieval is broken, but without logs showing selector health, network activity, or UI state, we cannot determine if this is an app bug (items not adding), a test defect (wrong flow/selectors), or WebKit-specific flakiness.",
-          "suggestedAction": "Review test logs/screenshots at line 249 to verify: (1) whether items were actually added to cart during test execution, (2) if the cart badge selector is correct and visible, and (3) if WebKit has known issues with this flow—then re-classify based on findings.",
-          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m6\u001b[39m\nReceived: \u001b[31m0\u001b[39m"
-        },
-        {
-          "testTitle": "TC055 - Verify cart item description matches inventory page",
-          "suiteName": "desktop/ui/saucedemo/tests/cart.spec.ts > Cart Item Details Display",
-          "file": "desktop/ui/saucedemo/tests/cart.spec.ts",
-          "browser": "chromium",
-          "priority": "Unknown",
-          "verdict": "insufficient-evidence",
-          "confidence": "Medium",
-          "reasoning": "A numeric assertion failure (expected 1, got 0) in a cart item verification test could indicate multiple root causes, but the provided trace lacks sufficient context to positively classify the failure type.",
-          "suggestedAction": "Review cart.spec.ts:364 to identify what is being counted/verified, then examine test screenshots and trace to confirm whether the item was added to cart and whether the description element exists in the DOM.",
-          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m"
-        },
-        {
-          "testTitle": "TC059 - Checkout with maximum boundary values - very long strings in form fields",
-          "suiteName": "desktop/ui/saucedemo/tests/checkout.spec.ts > Checkout - Boundary Value Testing",
-          "file": "desktop/ui/saucedemo/tests/checkout.spec.ts",
-          "browser": "chromium",
-          "priority": "Unknown",
-          "verdict": "insufficient-evidence",
-          "confidence": "Medium",
-          "reasoning": "An assertion mismatch (expected 1, got 0) could indicate app-bug, test-defect, or correct app validation—context from line 297 is required.",
-          "suggestedAction": "Review checkout.spec.ts:297 to identify what the count assertion validates (cart items? form fields? validation messages?), check if the app intentionally rejects maximum boundary input, and examine trace/screenshots for the actual page state during failure.",
-          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m"
-        },
-        {
-          "testTitle": "TC061 - Browser back/forward navigation through checkout steps",
-          "suiteName": "desktop/ui/saucedemo/tests/checkout.spec.ts > Checkout - Browser Navigation",
-          "file": "desktop/ui/saucedemo/tests/checkout.spec.ts",
-          "browser": "chromium",
-          "priority": "Unknown",
-          "verdict": "insufficient-evidence",
-          "confidence": "Medium",
-          "reasoning": "An assertion mismatch (expected 1, got 0) in a browser navigation test could be any category—app, test, or timing—but the error alone provides no positive evidence of which.",
-          "suggestedAction": "Review line 411 context, add logging to capture cart state before/after navigation, and check if the app preserves cart items during browser back/forward or if the test assumes incorrect behavior.",
-          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m"
-        },
-        {
-          "testTitle": "TC034 - User journey with cart modifications",
-          "suiteName": "desktop/ui/saucedemo/tests/e2e-journey.spec.ts > E2E User Journey Tests",
-          "file": "desktop/ui/saucedemo/tests/e2e-journey.spec.ts",
-          "browser": "chromium",
-          "priority": "Unknown",
-          "verdict": "insufficient-evidence",
-          "confidence": "Medium",
-          "reasoning": "A cart count mismatch requires evidence of whether items were successfully added to differentiate between app failure vs test logic error.",
-          "suggestedAction": "Review line 90 context and preceding add-to-cart actions; check screenshots/traces for cart badge state and verify add-to-cart button clicks succeeded before the assertion.",
-          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m3\u001b[39m\nReceived: \u001b[31m0\u001b[39m"
-        },
-        {
-          "testTitle": "TC072 - Checkout form validation journey - invalid/missing data in multi-step checkout flow",
-          "suiteName": "desktop/ui/saucedemo/tests/e2e-journey.spec.ts > Checkout Form Validation Journey",
-          "file": "desktop/ui/saucedemo/tests/e2e-journey.spec.ts",
-          "browser": "chromium",
-          "priority": "Unknown",
-          "verdict": "insufficient-evidence",
-          "confidence": "Medium",
-          "reasoning": "An expectation mismatch (expected 2, got 0) could indicate an app bug in cart persistence, a test that didn't properly add items, or a race condition—evidence is insufficient to confidently classify.",
-          "suggestedAction": "Review test code line 354 and surrounding context to verify item-add logic executes before assertion; add screenshot/trace to confirm cart state and any app error messages.",
-          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m0\u001b[39m"
-        },
-        {
-          "testTitle": "EC011 - Self-healing engine: strategy chain heals broken selector",
-          "suiteName": "desktop/ui/saucedemo/tests/edgeCases.spec.ts > Edge Cases - Self-Healing Tests",
-          "file": "desktop/ui/saucedemo/tests/edgeCases.spec.ts",
-          "browser": "webkit",
-          "priority": "Unknown",
-          "verdict": "test-defect",
-          "confidence": "High",
-          "reasoning": "A self-healing test that validates the healing mechanism itself returned empty results consistently across retries, indicating the test's setup or framework logic is broken, not the saucedemo application.",
-          "suggestedAction": "Review edgeCases.spec.ts:182 to verify the self-healing strategy chain configuration and ensure the test correctly simulates a broken selector scenario that should be healed; inspect the self-healing engine implementation for bugs.",
-          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m0\u001b[39m\nReceived array:  \u001b[31m[]\u001b[39m"
-        },
-        {
-          "testTitle": "TC049 - Problem user experience - verify inventory page handles image/data issues gracefully",
-          "suiteName": "desktop/ui/saucedemo/tests/inventory.spec.ts > Inventory - Problem User Experience",
-          "file": "desktop/ui/saucedemo/tests/inventory.spec.ts",
-          "browser": "chromium",
-          "priority": "Unknown",
-          "verdict": "insufficient-evidence",
-          "confidence": "Medium",
-          "reasoning": "A count assertion failing to zero could be any of three verdicts depending on what is being counted and what problem_user's correct behavior should be.",
-          "suggestedAction": "Examine line 309 to identify what element is being counted, verify problem_user's expected inventory state, and check if the page loaded with the correct problem_user session.",
-          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m"
-        },
-        {
-          "testTitle": "TC040 - Session persists after page refresh and browser navigation",
-          "suiteName": "desktop/ui/saucedemo/tests/login.spec.ts > Session Persistence",
-          "file": "desktop/ui/saucedemo/tests/login.spec.ts",
-          "browser": "webkit",
-          "priority": "Unknown",
-          "verdict": "insufficient-evidence",
-          "confidence": "Medium",
-          "reasoning": "The assertion failure is clear, but the context of what's being measured and the test's implementation details are missing.",
-          "suggestedAction": "Review login.spec.ts:269 to identify what entity is being counted; add logging to verify session state before/after refresh, and check if this is a known WebKit-specific session storage behavior.",
-          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m"
-        },
-        {
-          "testTitle": "EC017 - Network interruption during checkout completion",
-          "suiteName": "desktop/ui/saucedemo/tests/migrated/ec017-edge-cases.spec.ts > Edge Cases - Network Interruption",
-          "file": "desktop/ui/saucedemo/tests/migrated/ec017-edge-cases.spec.ts",
-          "browser": "chromium",
-          "priority": "Unknown",
-          "verdict": "insufficient-evidence",
-          "confidence": "Medium",
-          "reasoning": "Assertion failure with no context about what entity is being counted or how network conditions were created.",
-          "suggestedAction": "Review line 40 of ec017-edge-cases.spec.ts to identify what assertion failed (e.g., error message count, cart items, order confirmation), and verify how network interruption is simulated and whether the expected behavior of '1' is correct.",
-          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m"
-        },
-        {
-          "testTitle": "TC039 - error_user and visual_user login functionality",
-          "suiteName": "desktop/ui/saucedemo/tests/migrated/tc039-login.spec.ts > Login - Additional User Types",
-          "file": "desktop/ui/saucedemo/tests/migrated/tc039-login.spec.ts",
-          "browser": "webkit",
-          "priority": "Unknown",
-          "verdict": "insufficient-evidence",
-          "confidence": "Medium",
-          "reasoning": "The failure is deterministic (0 across retries) but lacks context about what is being counted and whether these special user types are expected to have > 0 of that resource.",
-          "suggestedAction": "Review tc039-login.spec.ts line 30 to identify what value is being asserted; verify if error_user and visual_user are expected to see inventory/products, or if the assertion needs adjustment for these user personas.",
-          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m"
-        },
-        {
-          "testTitle": "TC040 - Session persists after page refresh and browser navigation",
-          "suiteName": "desktop/ui/saucedemo/tests/migrated/tc040-login.spec.ts > Session Persistence",
-          "file": "desktop/ui/saucedemo/tests/migrated/tc040-login.spec.ts",
-          "browser": "chromium",
-          "priority": "Unknown",
-          "verdict": "insufficient-evidence",
-          "confidence": "Medium",
-          "reasoning": "A numeric assertion failure in a session persistence test could indicate multiple root causes without additional context about what is being measured.",
-          "suggestedAction": "Review line 28 of tc040-login.spec.ts to identify what count/length is being asserted (cart items, storage keys, cookies, DOM elements) and verify if the selector/storage check is correct and if the session state is actually being preserved after refresh.",
-          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m"
-        },
-        {
-          "testTitle": "TC049 - Problem user experience - verify inventory page handles image/data issues gracefully",
-          "suiteName": "desktop/ui/saucedemo/tests/migrated/tc049-inventory.spec.ts > Inventory - Problem User Experience",
-          "file": "desktop/ui/saucedemo/tests/migrated/tc049-inventory.spec.ts",
-          "browser": "chromium",
-          "priority": "Unknown",
-          "verdict": "app-bug",
-          "confidence": "High",
-          "reasoning": "The test is validating graceful degradation for problem_user's broken inventory data, and found zero items when expecting some, indicating an app-level failure in the problem user flow.",
-          "suggestedAction": "Verify problem_user login produces inventory items with image/data issues rather than empty inventory; confirm if this is expected problem_user behavior or a regression.",
-          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m"
-        },
-        {
-          "testTitle": "TC053 - Cart behavior with maximum items (all 6 products added)",
-          "suiteName": "desktop/ui/saucedemo/tests/migrated/tc053-cart.spec.ts > Cart - Maximum Items",
-          "file": "desktop/ui/saucedemo/tests/migrated/tc053-cart.spec.ts",
-          "browser": "chromium",
-          "priority": "Unknown",
-          "verdict": "insufficient-evidence",
-          "confidence": "Medium",
-          "reasoning": "The assertion failure is clear (0 vs 6 items) but the logs provide no visibility into whether items were successfully added, what locator is used for the count, or any error state in the app.",
-          "suggestedAction": "Review test code at line 47 and preceding add-to-cart steps; add trace screenshots or verify cart badge locator is correct and items are actually being added before the assertion.",
-          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m6\u001b[39m\nReceived: \u001b[31m0\u001b[39m"
-        },
-        {
-          "testTitle": "TC061 - Browser back/forward navigation through checkout steps",
-          "suiteName": "desktop/ui/saucedemo/tests/migrated/tc061-checkout.spec.ts > Checkout - Browser Navigation",
-          "file": "desktop/ui/saucedemo/tests/migrated/tc061-checkout.spec.ts",
-          "browser": "chromium",
-          "priority": "Unknown",
-          "verdict": "insufficient-evidence",
-          "confidence": "Medium",
-          "reasoning": "An assertion fails expecting 1 item but finding 0, but the context of what is being counted and why it should be 1 is not provided in the failure output.",
-          "suggestedAction": "Review line 30 of tc061-checkout.spec.ts to identify what count assertion failed, then verify if cart state persists correctly during browser navigation or if the test needs explicit wait/stabilization.",
-          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m"
-        },
-        {
-          "testTitle": "TC070 - E2E journey with problem_user - validate broken product images and cart behavior throughout flow",
-          "suiteName": "desktop/ui/saucedemo/tests/migrated/tc070-e2e-journey.spec.ts > E2E Journey - Problem User",
-          "file": "desktop/ui/saucedemo/tests/migrated/tc070-e2e-journey.spec.ts",
-          "browser": "webkit",
-          "priority": "Unknown",
-          "verdict": "app-bug",
-          "confidence": "High",
-          "reasoning": "The problem_user account is documented to have broken product images as an intentional defect; finding zero broken images contradicts the app's expected state for this user.",
-          "suggestedAction": "Verify problem_user account configuration in the app and confirm broken image URLs are still being served; check if recent app changes fixed this intentional defect.",
-          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m"
-        },
-        {
-          "testTitle": "TC-GEN-032 critical elements visible on inventory-html (batch 8 of 8)",
-          "suiteName": "desktop/ui/saucedemo/generated/specs/browse-and-cart.generated.spec.ts > browse-and-cart",
-          "file": "desktop/ui/saucedemo/generated/specs/browse-and-cart.generated.spec.ts",
-          "browser": "generated",
-          "priority": "Unknown",
-          "verdict": "test-defect",
-          "confidence": "High",
-          "reasoning": "The selector '[data-test=\"social-twitter\"]' does not match any element on the saucedemo inventory page, indicating the test is using an incorrect or outdated locator.",
-          "suggestedAction": "Inspect the saucedemo inventory page footer to verify the correct data-test attribute value for the Twitter social link (likely 'social_twitter' with underscore rather than hyphen, or verify if this element still exists).",
-          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeAttached\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-test=\"social-twitter\"]')\nExpected: attached\nTimeout: 5000ms\nError: element(s) not fo"
-        },
-        {
-          "testTitle": "TC-GEN-011 critical elements visible on inventory-html (batch 8 of 8)",
-          "suiteName": "desktop/ui/saucedemo/generated/specs/complete-purchase-flow.generated.spec.ts > complete-purchase-flow",
-          "file": "desktop/ui/saucedemo/generated/specs/complete-purchase-flow.generated.spec.ts",
-          "browser": "generated",
-          "priority": "Unknown",
-          "verdict": "app-bug",
-          "confidence": "High",
-          "reasoning": "A consistently missing UI element with a valid data-test selector across multiple retry attempts indicates the application is not rendering expected critical content.",
-          "suggestedAction": "Verify whether the social-twitter element was removed/relocated in a recent deployment, or if there's a conditional rendering bug preventing footer social links from appearing on the inventory page.",
-          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeAttached\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-test=\"social-twitter\"]')\nExpected: attached\nTimeout: 5000ms\nError: element(s) not fo"
-        },
-        {
-          "testTitle": "TC-GEN-044 critical elements visible on inventory-html (batch 8 of 8)",
-          "suiteName": "desktop/ui/saucedemo/generated/specs/direct-checkout.generated.spec.ts > direct-checkout",
-          "file": "desktop/ui/saucedemo/generated/specs/direct-checkout.generated.spec.ts",
-          "browser": "generated",
-          "priority": "Unknown",
-          "verdict": "test-defect",
-          "confidence": "High",
-          "reasoning": "The test assertion expects an element that does not exist on the target page - this is a test specification error, not an application defect.",
-          "suggestedAction": "Inspect the actual inventory page HTML to verify if a Twitter social link exists and what its correct selector should be (it may use a different data-test value or may not exist at all on this page).",
-          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeAttached\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-test=\"social-twitter\"]')\nExpected: attached\nTimeout: 5000ms\nError: element(s) not fo"
-        },
-        {
-          "testTitle": "TC-GEN-023 critical elements visible on inventory-html (batch 8 of 8)",
-          "suiteName": "desktop/ui/saucedemo/generated/specs/login-to-inventory.generated.spec.ts > login-to-inventory",
-          "file": "desktop/ui/saucedemo/generated/specs/login-to-inventory.generated.spec.ts",
-          "browser": "generated",
-          "priority": "Unknown",
-          "verdict": "app-bug",
-          "confidence": "High",
-          "reasoning": "A critical UI element (social media link) that should be present on the inventory page is missing from the DOM entirely.",
-          "suggestedAction": "Verify whether the Twitter social link was intentionally removed from the saucedemo inventory page footer, or if this represents a regression in the application's social media integration component.",
-          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeAttached\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-test=\"social-twitter\"]')\nExpected: attached\nTimeout: 5000ms\nError: element(s) not fo"
-        }
-      ],
-      "flakyTests": [
-        {
-          "testTitle": "TC051 - Cart persistence across logout/login sessions",
-          "file": "desktop/ui/saucedemo/tests/cart.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 5470
-        },
-        {
-          "testTitle": "TC025 - Complete checkout with valid information",
-          "file": "desktop/ui/saucedemo/tests/checkout.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 3353
-        },
-        {
-          "testTitle": "TC030 - Verify checkout overview displays correct info",
-          "file": "desktop/ui/saucedemo/tests/checkout.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 3228
-        },
-        {
-          "testTitle": "TC058 - Checkout form special character and XSS validation in name/postal fields",
-          "file": "desktop/ui/saucedemo/tests/checkout.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 3524
-        },
-        {
-          "testTitle": "TC060 - Cart modification during checkout overview causes sync or error",
-          "file": "desktop/ui/saucedemo/tests/checkout.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 4266
-        },
-        {
-          "testTitle": "TC033 - Complete user journey: Login → Browse → Cart → Checkout → Complete",
-          "file": "desktop/ui/saucedemo/tests/e2e-journey.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 3496
-        },
-        {
-          "testTitle": "TC036 - Multiple purchases journey",
-          "file": "desktop/ui/saucedemo/tests/e2e-journey.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 4249
-        },
-        {
-          "testTitle": "TC034 - User journey with cart modifications",
-          "file": "desktop/ui/saucedemo/tests/e2e-journey.spec.ts",
-          "browser": "webkit",
-          "retries": 1,
-          "durationMs": 8703
-        },
-        {
-          "testTitle": "TC070 - E2E journey with problem_user - validate broken product images and cart behavior throughout flow",
-          "file": "desktop/ui/saucedemo/tests/e2e-journey.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 5108
-        },
-        {
-          "testTitle": "TC070 - E2E journey with problem_user - validate broken product images and cart behavior throughout flow",
-          "file": "desktop/ui/saucedemo/tests/e2e-journey.spec.ts",
-          "browser": "webkit",
-          "retries": 1,
-          "durationMs": 8317
-        },
-        {
-          "testTitle": "TC073 - Performance glitch user completes full journey within acceptable thresholds",
-          "file": "desktop/ui/saucedemo/tests/e2e-journey.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 14695
-        },
-        {
-          "testTitle": "TC073 - Performance glitch user completes full journey within acceptable thresholds",
-          "file": "desktop/ui/saucedemo/tests/e2e-journey.spec.ts",
-          "browser": "webkit",
-          "retries": 1,
-          "durationMs": 19539
-        },
-        {
-          "testTitle": "EC014 - Maximum cart capacity - adding all products to cart",
-          "file": "desktop/ui/saucedemo/tests/edgeCases.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 3390
-        },
-        {
-          "testTitle": "EC015 - Checkout form field injection with HTML/script tags",
-          "file": "desktop/ui/saucedemo/tests/edgeCases.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 3123
-        },
-        {
-          "testTitle": "EC016 - Session timeout during checkout process",
-          "file": "desktop/ui/saucedemo/tests/edgeCases.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 5432
-        },
-        {
-          "testTitle": "EC017 - Network interruption during checkout completion",
-          "file": "desktop/ui/saucedemo/tests/edgeCases.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 3056
-        },
-        {
-          "testTitle": "EC018 - Price manipulation via browser DevTools before checkout",
-          "file": "desktop/ui/saucedemo/tests/edgeCases.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 3353
-        },
-        {
-          "testTitle": "EC018 - Price manipulation via browser DevTools before checkout",
-          "file": "desktop/ui/saucedemo/tests/edgeCases.spec.ts",
-          "browser": "webkit",
-          "retries": 1,
-          "durationMs": 8521
-        },
-        {
-          "testTitle": "TC049 - Problem user experience - verify inventory page handles image/data issues gracefully",
-          "file": "desktop/ui/saucedemo/tests/inventory.spec.ts",
-          "browser": "webkit",
-          "retries": 1,
-          "durationMs": 7607
-        },
-        {
-          "testTitle": "TC039 - error_user and visual_user login functionality",
-          "file": "desktop/ui/saucedemo/tests/login.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 4910
-        },
-        {
-          "testTitle": "TC039 - error_user and visual_user login functionality",
-          "file": "desktop/ui/saucedemo/tests/login.spec.ts",
-          "browser": "webkit",
-          "retries": 1,
-          "durationMs": 7867
-        },
-        {
-          "testTitle": "TC040 - Session persists after page refresh and browser navigation",
-          "file": "desktop/ui/saucedemo/tests/login.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 4122
-        },
-        {
-          "testTitle": "EC014 - Maximum cart capacity - adding all products to cart",
-          "file": "desktop/ui/saucedemo/tests/migrated/ec014-edge-cases.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 3326
-        },
-        {
-          "testTitle": "EC014 - Maximum cart capacity - adding all products to cart",
-          "file": "desktop/ui/saucedemo/tests/migrated/ec014-edge-cases.spec.ts",
-          "browser": "webkit",
-          "retries": 1,
-          "durationMs": 9529
-        },
-        {
-          "testTitle": "EC015 - Checkout form field injection with HTML/script tags",
-          "file": "desktop/ui/saucedemo/tests/migrated/ec015-edge-cases.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 3110
-        },
-        {
-          "testTitle": "EC016 - Session timeout during checkout process",
-          "file": "desktop/ui/saucedemo/tests/migrated/ec016-edge-cases.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 5438
-        },
-        {
-          "testTitle": "EC018 - Price manipulation via browser DevTools before checkout",
-          "file": "desktop/ui/saucedemo/tests/migrated/ec018-edge-cases.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 3727
-        },
-        {
-          "testTitle": "TC039 - error_user and visual_user login functionality",
-          "file": "desktop/ui/saucedemo/tests/migrated/tc039-login.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 5007
-        },
-        {
-          "testTitle": "TC040 - Session persists after page refresh and browser navigation",
-          "file": "desktop/ui/saucedemo/tests/migrated/tc040-login.spec.ts",
-          "browser": "webkit",
-          "retries": 1,
-          "durationMs": 8125
-        },
-        {
-          "testTitle": "TC049 - Problem user experience - verify inventory page handles image/data issues gracefully",
-          "file": "desktop/ui/saucedemo/tests/migrated/tc049-inventory.spec.ts",
-          "browser": "webkit",
-          "retries": 1,
-          "durationMs": 7647
-        },
-        {
-          "testTitle": "TC051 - Cart persistence across logout/login sessions",
-          "file": "desktop/ui/saucedemo/tests/migrated/tc051-cart.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 5277
-        },
-        {
-          "testTitle": "TC053 - Cart behavior with maximum items (all 6 products added)",
-          "file": "desktop/ui/saucedemo/tests/migrated/tc053-cart.spec.ts",
-          "browser": "webkit",
-          "retries": 1,
-          "durationMs": 9555
-        },
-        {
-          "testTitle": "TC055 - Verify cart item description matches inventory page",
-          "file": "desktop/ui/saucedemo/tests/migrated/tc055-cart.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 2835
-        },
-        {
-          "testTitle": "TC059 - Checkout with maximum boundary values - very long strings in form fields",
-          "file": "desktop/ui/saucedemo/tests/migrated/tc059-checkout.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 2955
-        },
-        {
-          "testTitle": "TC059 - Checkout with maximum boundary values - very long strings in form fields",
-          "file": "desktop/ui/saucedemo/tests/migrated/tc059-checkout.spec.ts",
-          "browser": "webkit",
-          "retries": 1,
-          "durationMs": 8098
-        },
-        {
-          "testTitle": "TC060 - Cart modification during checkout overview causes sync or error",
-          "file": "desktop/ui/saucedemo/tests/migrated/tc060-checkout.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 4576
-        },
-        {
-          "testTitle": "TC060 - Cart modification during checkout overview causes sync or error",
-          "file": "desktop/ui/saucedemo/tests/migrated/tc060-checkout.spec.ts",
-          "browser": "webkit",
-          "retries": 1,
-          "durationMs": 11917
-        },
-        {
-          "testTitle": "TC061 - Browser back/forward navigation through checkout steps",
-          "file": "desktop/ui/saucedemo/tests/migrated/tc061-checkout.spec.ts",
-          "browser": "webkit",
-          "retries": 1,
-          "durationMs": 8542
-        },
-        {
-          "testTitle": "TC070 - E2E journey with problem_user - validate broken product images and cart behavior throughout flow",
-          "file": "desktop/ui/saucedemo/tests/migrated/tc070-e2e-journey.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 5165
-        },
-        {
-          "testTitle": "TC072 - Checkout form validation journey - invalid/missing data in multi-step checkout flow",
-          "file": "desktop/ui/saucedemo/tests/migrated/tc072-e2e-journey.spec.ts",
-          "browser": "chromium",
-          "retries": 1,
-          "durationMs": 3498
-        },
-        {
-          "testTitle": "TC072 - Checkout form validation journey - invalid/missing data in multi-step checkout flow",
-          "file": "desktop/ui/saucedemo/tests/migrated/tc072-e2e-journey.spec.ts",
-          "browser": "webkit",
-          "retries": 1,
-          "durationMs": 9527
-        }
-      ],
-      "inputHealth": "healthy",
-      "inputHealthReason": null
-    },
-    {
       "runId": "2026-09-14T17-42-30",
       "timestamp": "2026-09-14T17:48:34.139Z",
       "durationMs": 710802,
@@ -59936,6 +59378,557 @@
           "browser": "chromium",
           "retries": 1,
           "durationMs": 2891
+        }
+      ],
+      "inputHealth": "healthy",
+      "inputHealthReason": null
+    },
+    {
+      "runId": "2026-12-22T13-16-27",
+      "timestamp": "2026-12-22T13:23:52.746Z",
+      "durationMs": 755618,
+      "stats": {
+        "total": 320,
+        "passed": 259,
+        "failed": 21,
+        "flaky": 40,
+        "skipped": 0,
+        "passRate": "93.4%"
+      },
+      "failures": [
+        {
+          "testTitle": "TC053 - Cart behavior with maximum items (all 6 products added)",
+          "suiteName": "desktop/ui/saucedemo/tests/cart.spec.ts > Cart - Maximum Items",
+          "file": "desktop/ui/saucedemo/tests/cart.spec.ts",
+          "browser": "chromium",
+          "priority": "Unknown",
+          "verdict": "test-defect",
+          "confidence": "High",
+          "reasoning": "The failure is deterministic (always 0 vs 6) and lacks any intermittent timing clues, so it is not flaky. There is no positive evidence of an application bug (e.g., 5xx responses or error UI). The test likely uses an incorrect selector or sequence, leading to zero items being registered.",
+          "suggestedAction": "Review the steps that add items to the cart and verify the locator used for the cart badge. Ensure the selector uniquely identifies the badge and that the add‑to‑cart buttons are correctly clicked for all six products.",
+          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m6\u001b[39m\nReceived: \u001b[31m0\u001b[39m"
+        },
+        {
+          "testTitle": "TC030 - Verify checkout overview displays correct info",
+          "suiteName": "desktop/ui/saucedemo/tests/checkout.spec.ts > Checkout Flow Tests",
+          "file": "desktop/ui/saucedemo/tests/checkout.spec.ts",
+          "browser": "chromium",
+          "priority": "Unknown",
+          "verdict": "insufficient-evidence",
+          "confidence": "High",
+          "reasoning": "The only observable symptom is a mismatched expectation. This alone does not prove a defect in the app, the test logic, the environment, or flaky behavior. Therefore the safest classification is 'insufficient-evidence'.",
+          "suggestedAction": "Gather more diagnostics: capture screenshots or logs of the checkout overview page, verify that items were added to the cart before reaching the overview, and check the selector used for the total amount. This will help determine whether the zero value is due to a test setup issue, a genuine app bug, or another cause.",
+          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m"
+        },
+        {
+          "testTitle": "TC061 - Browser back/forward navigation through checkout steps",
+          "suiteName": "desktop/ui/saucedemo/tests/checkout.spec.ts > Checkout - Browser Navigation",
+          "file": "desktop/ui/saucedemo/tests/checkout.spec.ts",
+          "browser": "chromium",
+          "priority": "Unknown",
+          "verdict": "app-bug",
+          "confidence": "High",
+          "reasoning": "The failure is a direct mismatch between expected and actual application state after navigation, with no signs of selector or infra problems. This satisfies the criteria for an app-bug: a business assertion failure while the test infrastructure appears healthy.",
+          "suggestedAction": "Investigate the checkout step navigation logic to ensure the step count/state is correctly maintained when using browser back/forward. Verify that the UI reflects the correct step after navigation.",
+          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m"
+        },
+        {
+          "testTitle": "TC070 - E2E journey with problem_user - validate broken product images and cart behavior throughout flow",
+          "suiteName": "desktop/ui/saucedemo/tests/e2e-journey.spec.ts > E2E Journey - Problem User",
+          "file": "desktop/ui/saucedemo/tests/e2e-journey.spec.ts",
+          "browser": "webkit",
+          "priority": "Unknown",
+          "verdict": "insufficient-evidence",
+          "confidence": "Low",
+          "reasoning": "AI advisory unavailable (INVALID_RESPONSE) — manual review required.",
+          "suggestedAction": "Review the provider-neutral AI failure evidence and retry when available.",
+          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m"
+        },
+        {
+          "testTitle": "TC072 - Checkout form validation journey - invalid/missing data in multi-step checkout flow",
+          "suiteName": "desktop/ui/saucedemo/tests/e2e-journey.spec.ts > Checkout Form Validation Journey",
+          "file": "desktop/ui/saucedemo/tests/e2e-journey.spec.ts",
+          "browser": "chromium",
+          "priority": "Unknown",
+          "verdict": "test-defect",
+          "confidence": "Medium",
+          "reasoning": "The failure is a direct mismatch between expected and actual UI state. Since there is no evidence of a server-side error or page‑load problem, the most plausible cause is that the test is using an incorrect or outdated selector, or the expected count (2) no longer matches the application's current validation behavior. This points to a defect in the test/spec rather than a genuine application bug.",
+          "suggestedAction": "Review the locator used to count validation errors on the checkout form. Verify that the error elements are correctly identified and that the expected number of errors (2) aligns with the current application logic. Update the selector or expected count as needed, and add explicit waits if the errors appear after asynchronous validation.",
+          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m0\u001b[39m"
+        },
+        {
+          "testTitle": "EC011 - Self-healing engine: strategy chain heals broken selector",
+          "suiteName": "desktop/ui/saucedemo/tests/edgeCases.spec.ts > Edge Cases - Self-Healing Tests",
+          "file": "desktop/ui/saucedemo/tests/edgeCases.spec.ts",
+          "browser": "webkit",
+          "priority": "Unknown",
+          "verdict": "test-defect",
+          "confidence": "High",
+          "reasoning": "The self‑healing engine could not recover a valid element for the provided selector, resulting in zero matches. This points to an issue with the selector used in the test (e.g., non‑unique, outdated, or incorrect) or an incorrect expectation in the test logic, rather than a defect in the application or the test environment.",
+          "suggestedAction": "Inspect and update the selector used in the 'strategy chain heals broken selector' test. Verify that the target element exists on the page and that the selector uniquely identifies it. Adjust the test expectation if necessary, or enhance the self‑healing strategy to handle this case.",
+          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m0\u001b[39m\nReceived array:  \u001b[31m[]\u001b[39m"
+        },
+        {
+          "testTitle": "EC016 - Session timeout during checkout process",
+          "suiteName": "desktop/ui/saucedemo/tests/edgeCases.spec.ts > Edge Cases - Session Management",
+          "file": "desktop/ui/saucedemo/tests/edgeCases.spec.ts",
+          "browser": "chromium",
+          "priority": "Unknown",
+          "verdict": "insufficient-evidence",
+          "confidence": "Low",
+          "reasoning": "AI advisory unavailable (INVALID_RESPONSE) — manual review required.",
+          "suggestedAction": "Review the provider-neutral AI failure evidence and retry when available.",
+          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m0\u001b[39m"
+        },
+        {
+          "testTitle": "EC017 - Network interruption during checkout completion",
+          "suiteName": "desktop/ui/saucedemo/tests/edgeCases.spec.ts > Edge Cases - Network Interruption",
+          "file": "desktop/ui/saucedemo/tests/edgeCases.spec.ts",
+          "browser": "chromium",
+          "priority": "Unknown",
+          "verdict": "test-defect",
+          "confidence": "Medium",
+          "reasoning": "The failure originates from an assertion rather than a selector or page‑load problem. Since the test expects a successful outcome despite a simulated network interruption, the mismatch likely reflects an unrealistic expectation or incorrect test logic rather than a defect in the application. There is no positive evidence of an app bug or flaky behavior, so the most plausible classification is a test defect.",
+          "suggestedAction": "Review the test case logic for EC017. Verify whether the checkout process is expected to succeed when the network is interrupted. If the application should indeed handle this scenario, adjust the test to wait for retry logic or mock the network condition appropriately. If the expectation is invalid, update the assertion to reflect the correct behavior (e.g., expect 0 or handle an error state).",
+          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m"
+        },
+        {
+          "testTitle": "EC018 - Price manipulation via browser DevTools before checkout",
+          "suiteName": "desktop/ui/saucedemo/tests/edgeCases.spec.ts > Edge Cases - Price Manipulation",
+          "file": "desktop/ui/saucedemo/tests/edgeCases.spec.ts",
+          "browser": "chromium",
+          "priority": "Unknown",
+          "verdict": "insufficient-evidence",
+          "confidence": "Low",
+          "reasoning": "AI advisory unavailable (INVALID_RESPONSE) — manual review required.",
+          "suggestedAction": "Review the provider-neutral AI failure evidence and retry when available.",
+          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m129.94\u001b[39m\nReceived: \u001b[31m39.98\u001b[39m\n\nExpected precision:    "
+        },
+        {
+          "testTitle": "TC049 - Problem user experience - verify inventory page handles image/data issues gracefully",
+          "suiteName": "desktop/ui/saucedemo/tests/inventory.spec.ts > Inventory - Problem User Experience",
+          "file": "desktop/ui/saucedemo/tests/inventory.spec.ts",
+          "browser": "chromium",
+          "priority": "Unknown",
+          "verdict": "test-defect",
+          "confidence": "High",
+          "reasoning": "Without positive evidence of an app or infra issue, the most plausible cause is that the test’s assertion or locator is incorrect for this scenario.",
+          "suggestedAction": "Review the selector used to count inventory items and verify the expected behavior for the 'Problem User' profile. Adjust the test or selector accordingly.",
+          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m"
+        },
+        {
+          "testTitle": "TC007 - Performance glitch user login @slow @flaky",
+          "suiteName": "desktop/ui/saucedemo/tests/login.spec.ts > P1 - High Priority Tests",
+          "file": "desktop/ui/saucedemo/tests/login.spec.ts",
+          "browser": "chromium",
+          "priority": "P1",
+          "verdict": "test-defect",
+          "confidence": "High",
+          "reasoning": "No HTTP errors, UI error banners, or infrastructure failures are reported. The failure is purely a mismatch between the expected performance threshold and the actual measured time, suggesting the test’s expectation is wrong.",
+          "suggestedAction": "Review and correct the performance assertion in the test (e.g., change to expect duration < 1000 ms or adjust the threshold) and verify that the test reflects the current performance expectations.",
+          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m1000\u001b[39m\nReceived:   \u001b[31m153\u001b[39m"
+        },
+        {
+          "testTitle": "TC039 - error_user and visual_user login functionality",
+          "suiteName": "desktop/ui/saucedemo/tests/login.spec.ts > Login - Additional User Types",
+          "file": "desktop/ui/saucedemo/tests/login.spec.ts",
+          "browser": "chromium",
+          "priority": "Unknown",
+          "verdict": "test-defect",
+          "confidence": "Medium",
+          "reasoning": "The failure originates from an assertion mismatch rather than an infrastructure or application error. Since there is no positive evidence of a backend 5xx or UI error banner, the most plausible cause is that the test’s selector or expectation is incorrect for the given user types (error_user and visual_user). The test may be counting the wrong element or expecting a condition that does not apply.",
+          "suggestedAction": "Review the selector used to obtain the count and confirm the expected UI state for error_user and visual_user logins. Update the selector or adjust the assertion to match the actual behavior of the application.",
+          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m"
+        },
+        {
+          "testTitle": "TC040 - Session persists after page refresh and browser navigation",
+          "suiteName": "desktop/ui/saucedemo/tests/migrated/tc040-login.spec.ts > Session Persistence",
+          "file": "desktop/ui/saucedemo/tests/migrated/tc040-login.spec.ts",
+          "browser": "chromium",
+          "priority": "Unknown",
+          "verdict": "app-bug",
+          "confidence": "High",
+          "reasoning": "The failure originates from a business‑level assertion (toBeGreaterThan(0)) rather than a selector or infrastructure problem. The test steps (login, refresh, navigation) complete without selector errors, yet the expected session‑derived state is missing, indicating the application did not retain the session as required. This matches the definition of an app‑bug: a genuine defect in the application’s session‑persistence logic.",
+          "suggestedAction": "Investigate the session handling in the Saucedemo app – check cookies, localStorage, and server‑side session tokens after a refresh/navigation. Verify that the login response sets the appropriate persistence flags and that the front‑end correctly restores the session on page load. If the app behavior is intentional, update the test expectations accordingly.",
+          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m"
+        },
+        {
+          "testTitle": "TC053 - Cart behavior with maximum items (all 6 products added)",
+          "suiteName": "desktop/ui/saucedemo/tests/migrated/tc053-cart.spec.ts > Cart - Maximum Items",
+          "file": "desktop/ui/saucedemo/tests/migrated/tc053-cart.spec.ts",
+          "browser": "chromium",
+          "priority": "Unknown",
+          "verdict": "test-defect",
+          "confidence": "Medium",
+          "reasoning": "The mismatch between expected and actual cart item count suggests that the actions intended to add items did not succeed. Since there is no explicit evidence of an application-side error and the test framework did not report infrastructure problems, the most plausible cause is a defect in the test code—such as non‑unique or incorrect selectors, missing waits, or an incorrect flow—preventing items from being added to the cart.",
+          "suggestedAction": "Review the selectors and interaction logic used to add items to the cart in tc053-cart.spec.ts. Verify that each \"Add to cart\" button is correctly located and clicked, add appropriate waits if needed, and ensure the test navigates through the correct flow before asserting the cart count.",
+          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m6\u001b[39m\nReceived: \u001b[31m0\u001b[39m"
+        },
+        {
+          "testTitle": "TC058 - Checkout form special character and XSS validation in name/postal fields",
+          "suiteName": "desktop/ui/saucedemo/tests/migrated/tc058-checkout.spec.ts > Checkout Form Security Validation",
+          "file": "desktop/ui/saucedemo/tests/migrated/tc058-checkout.spec.ts",
+          "browser": "chromium",
+          "priority": "Unknown",
+          "verdict": "insufficient-evidence",
+          "confidence": "Low",
+          "reasoning": "AI advisory unavailable (INVALID_RESPONSE) — manual review required.",
+          "suggestedAction": "Review the provider-neutral AI failure evidence and retry when available.",
+          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m"
+        },
+        {
+          "testTitle": "TC060 - Cart modification during checkout overview causes sync or error",
+          "suiteName": "desktop/ui/saucedemo/tests/migrated/tc060-checkout.spec.ts > Checkout - Cart Modification Race Condition",
+          "file": "desktop/ui/saucedemo/tests/migrated/tc060-checkout.spec.ts",
+          "browser": "chromium",
+          "priority": "Unknown",
+          "verdict": "insufficient-evidence",
+          "confidence": "High",
+          "reasoning": "The only observable symptom is a value mismatch. This could stem from a genuine defect in the application (e.g., cart state not persisting), a mistake in the test’s expectations, or a timing‑related race condition. Since the provided information does not contain positive evidence for any specific category, the safest classification is 'insufficient-evidence'.",
+          "suggestedAction": "Gather additional diagnostics: capture network logs for the checkout flow, add console logs or screenshots before the assertion, and run the test multiple times to see if the result is consistent. This will help determine whether the issue is an app bug, a test logic error, or a flaky timing problem.",
+          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m3\u001b[39m\nReceived: \u001b[31m0\u001b[39m"
+        },
+        {
+          "testTitle": "TC061 - Browser back/forward navigation through checkout steps",
+          "suiteName": "desktop/ui/saucedemo/tests/migrated/tc061-checkout.spec.ts > Checkout - Browser Navigation",
+          "file": "desktop/ui/saucedemo/tests/migrated/tc061-checkout.spec.ts",
+          "browser": "chromium",
+          "priority": "Unknown",
+          "verdict": "test-defect",
+          "confidence": "Medium",
+          "reasoning": "The failure is limited to an assertion mismatch without any supporting evidence of a backend error or page‑load problem. The test likely checks a UI state after browser back/forward navigation; receiving 0 instead of 1 indicates the test may be using a non‑unique or stale selector, or the expected state is no longer valid. Since there is no concrete sign of an app bug, the most plausible cause is a defect in the test logic or selector.",
+          "suggestedAction": "Review the selector and the expected value at line 30 of tc061-checkout.spec.ts. Verify that the element being counted is present after navigation and that the expected count (1) matches the current application behavior. Update the selector to be unique or adjust the expectation if the application flow has legitimately changed.",
+          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m"
+        },
+        {
+          "testTitle": "TC-GEN-032 critical elements visible on inventory-html (batch 8 of 8)",
+          "suiteName": "desktop/ui/saucedemo/generated/specs/browse-and-cart.generated.spec.ts > browse-and-cart",
+          "file": "desktop/ui/saucedemo/generated/specs/browse-and-cart.generated.spec.ts",
+          "browser": "generated",
+          "priority": "Unknown",
+          "verdict": "test-defect",
+          "confidence": "High",
+          "reasoning": "No HTTP errors, application error banners, or intermittent timing evidence are present. The failure is deterministic across retries, pointing to a problem with the test’s selector rather than a flaky or infra problem.",
+          "suggestedAction": "Verify the presence and attribute of the Twitter social link on the inventory page. Update the selector in the test if the attribute has changed, or remove the expectation if the element is no longer part of the UI.",
+          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeAttached\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-test=\"social-twitter\"]')\nExpected: attached\nTimeout: 5000ms\nError: element(s) not fo"
+        },
+        {
+          "testTitle": "TC-GEN-011 critical elements visible on inventory-html (batch 8 of 8)",
+          "suiteName": "desktop/ui/saucedemo/generated/specs/complete-purchase-flow.generated.spec.ts > complete-purchase-flow",
+          "file": "desktop/ui/saucedemo/generated/specs/complete-purchase-flow.generated.spec.ts",
+          "browser": "generated",
+          "priority": "Unknown",
+          "verdict": "insufficient-evidence",
+          "confidence": "Low",
+          "reasoning": "AI advisory unavailable (INVALID_RESPONSE) — manual review required.",
+          "suggestedAction": "Review the provider-neutral AI failure evidence and retry when available.",
+          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeAttached\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-test=\"social-twitter\"]')\nExpected: attached\nTimeout: 5000ms\nError: element(s) not fo"
+        },
+        {
+          "testTitle": "TC-GEN-044 critical elements visible on inventory-html (batch 8 of 8)",
+          "suiteName": "desktop/ui/saucedemo/generated/specs/direct-checkout.generated.spec.ts > direct-checkout",
+          "file": "desktop/ui/saucedemo/generated/specs/direct-checkout.generated.spec.ts",
+          "browser": "generated",
+          "priority": "Unknown",
+          "verdict": "insufficient-evidence",
+          "confidence": "Low",
+          "reasoning": "AI advisory unavailable (INVALID_RESPONSE) — manual review required.",
+          "suggestedAction": "Review the provider-neutral AI failure evidence and retry when available.",
+          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeAttached\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-test=\"social-twitter\"]')\nExpected: attached\nTimeout: 5000ms\nError: element(s) not fo"
+        },
+        {
+          "testTitle": "TC-GEN-023 critical elements visible on inventory-html (batch 8 of 8)",
+          "suiteName": "desktop/ui/saucedemo/generated/specs/login-to-inventory.generated.spec.ts > login-to-inventory",
+          "file": "desktop/ui/saucedemo/generated/specs/login-to-inventory.generated.spec.ts",
+          "browser": "generated",
+          "priority": "Unknown",
+          "verdict": "insufficient-evidence",
+          "confidence": "High",
+          "reasoning": "The failure only reports that the element was not found. This could be due to a genuine missing UI element (app bug), an outdated or incorrect selector (test defect), or a page‑load/network issue (infra defect). Since none of these possibilities are confirmed by logs, network errors, or known selector correctness, the safest classification is 'insufficient-evidence' per the guidelines.",
+          "suggestedAction": "Investigate the inventory page manually to verify whether the element with data-test=\"social-twitter\" exists. Check recent UI changes or selector definitions. Also review network logs for any page‑load failures that might have prevented the footer from rendering.",
+          "errorMessage": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeAttached\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-test=\"social-twitter\"]')\nExpected: attached\nTimeout: 5000ms\nError: element(s) not fo"
+        }
+      ],
+      "flakyTests": [
+        {
+          "testTitle": "TC018 - Remove item from cart",
+          "file": "desktop/ui/saucedemo/tests/cart.spec.ts",
+          "browser": "chromium",
+          "retries": 1,
+          "durationMs": 4348
+        },
+        {
+          "testTitle": "TC051 - Cart persistence across logout/login sessions",
+          "file": "desktop/ui/saucedemo/tests/cart.spec.ts",
+          "browser": "chromium",
+          "retries": 1,
+          "durationMs": 6302
+        },
+        {
+          "testTitle": "TC053 - Cart behavior with maximum items (all 6 products added)",
+          "file": "desktop/ui/saucedemo/tests/cart.spec.ts",
+          "browser": "webkit",
+          "retries": 1,
+          "durationMs": 11503
+        },
+        {
+          "testTitle": "TC025 - Complete checkout with valid information",
+          "file": "desktop/ui/saucedemo/tests/checkout.spec.ts",
+          "browser": "chromium",
+          "retries": 1,
+          "durationMs": 4146
+        },
+        {
+          "testTitle": "TC058 - Checkout form special character and XSS validation in name/postal fields",
+          "file": "desktop/ui/saucedemo/tests/checkout.spec.ts",
+          "browser": "chromium",
+          "retries": 1,
+          "durationMs": 4225
+        },
+        {
+          "testTitle": "TC059 - Checkout with maximum boundary values - very long strings in form fields",
+          "file": "desktop/ui/saucedemo/tests/checkout.spec.ts",
+          "browser": "chromium",
+          "retries": 1,
+          "durationMs": 4039
+        },
+        {
+          "testTitle": "TC059 - Checkout with maximum boundary values - very long strings in form fields",
+          "file": "desktop/ui/saucedemo/tests/checkout.spec.ts",
+          "browser": "webkit",
+          "retries": 1,
+          "durationMs": 8969
+        },
+        {
+          "testTitle": "TC060 - Cart modification during checkout overview causes sync or error",
+          "file": "desktop/ui/saucedemo/tests/checkout.spec.ts",
+          "browser": "chromium",
+          "retries": 1,
+          "durationMs": 5249
+        },
+        {
+          "testTitle": "TC061 - Browser back/forward navigation through checkout steps",
+          "file": "desktop/ui/saucedemo/tests/checkout.spec.ts",
+          "browser": "webkit",
+          "retries": 1,
+          "durationMs": 9232
+        },
+        {
+          "testTitle": "TC033 - Complete user journey: Login → Browse → Cart → Checkout → Complete",
+          "file": "desktop/ui/saucedemo/tests/e2e-journey.spec.ts",
+          "browser": "chromium",
+          "retries": 1,
+          "durationMs": 4384
+        },
+        {
+          "testTitle": "TC034 - User journey with cart modifications",
+          "file": "desktop/ui/saucedemo/tests/e2e-journey.spec.ts",
+          "browser": "chromium",
+          "retries": 1,
+          "durationMs": 4172
+        },
+        {
+          "testTitle": "TC036 - Multiple purchases journey",
+          "file": "desktop/ui/saucedemo/tests/e2e-journey.spec.ts",
+          "browser": "chromium",
+          "retries": 1,
+          "durationMs": 4852
+        },
+        {
+          "testTitle": "TC033 - Complete user journey: Login → Browse → Cart → Checkout → Complete",
+          "file": "desktop/ui/saucedemo/tests/e2e-journey.spec.ts",
+          "browser": "webkit",
+          "retries": 1,
+          "durationMs": 9755
+        },
+        {
+          "testTitle": "TC070 - E2E journey with problem_user - validate broken product images and cart behavior throughout flow",
+          "file": "desktop/ui/saucedemo/tests/e2e-journey.spec.ts",
+          "browser": "chromium",
+          "retries": 1,
+          "durationMs": 5804
+        },
+        {
+          "testTitle": "TC073 - Performance glitch user completes full journey within acceptable thresholds",
+          "file": "desktop/ui/saucedemo/tests/e2e-journey.spec.ts",
+          "browser": "chromium",
+          "retries": 1,
+          "durationMs": 15493
+        },
+        {
+          "testTitle": "EC014 - Maximum cart capacity - adding all products to cart",
+          "file": "desktop/ui/saucedemo/tests/edgeCases.spec.ts",
+          "browser": "chromium",
+          "retries": 1,
+          "durationMs": 3940
+        },
+        {
+          "testTitle": "EC015 - Checkout form field injection with HTML/script tags",
+          "file": "desktop/ui/saucedemo/tests/edgeCases.spec.ts",
+          "browser": "chromium",
+          "retries": 1,
+          "durationMs": 3780
+        },
+        {
+          "testTitle": "EC017 - Network interruption during checkout completion",
+          "file": "desktop/ui/saucedemo/tests/edgeCases.spec.ts",
+          "browser": "webkit",
+          "retries": 1,
+          "durationMs": 8887
+        },
+        {
+          "testTitle": "TC049 - Problem user experience - verify inventory page handles image/data issues gracefully",
+          "file": "desktop/ui/saucedemo/tests/inventory.spec.ts",
+          "browser": "webkit",
+          "retries": 1,
+          "durationMs": 8307
+        },
+        {
+          "testTitle": "TC039 - error_user and visual_user login functionality",
+          "file": "desktop/ui/saucedemo/tests/login.spec.ts",
+          "browser": "webkit",
+          "retries": 1,
+          "durationMs": 8425
+        },
+        {
+          "testTitle": "TC040 - Session persists after page refresh and browser navigation",
+          "file": "desktop/ui/saucedemo/tests/login.spec.ts",
+          "browser": "chromium",
+          "retries": 2,
+          "durationMs": 6963
+        },
+        {
+          "testTitle": "TC040 - Session persists after page refresh and browser navigation",
+          "file": "desktop/ui/saucedemo/tests/login.spec.ts",
+          "browser": "webkit",
+          "retries": 1,
+          "durationMs": 8542
+        },
+        {
+          "testTitle": "EC014 - Maximum cart capacity - adding all products to cart",
+          "file": "desktop/ui/saucedemo/tests/migrated/ec014-edge-cases.spec.ts",
+          "browser": "chromium",
+          "retries": 2,
+          "durationMs": 6150
+        },
+        {
+          "testTitle": "EC015 - Checkout form field injection with HTML/script tags",
+          "file": "desktop/ui/saucedemo/tests/migrated/ec015-edge-cases.spec.ts",
+          "browser": "webkit",
+          "retries": 1,
+          "durationMs": 8555
+        },
+        {
+          "testTitle": "EC016 - Session timeout during checkout process",
+          "file": "desktop/ui/saucedemo/tests/migrated/ec016-edge-cases.spec.ts",
+          "browser": "chromium",
+          "retries": 1,
+          "durationMs": 6038
+        },
+        {
+          "testTitle": "EC017 - Network interruption during checkout completion",
+          "file": "desktop/ui/saucedemo/tests/migrated/ec017-edge-cases.spec.ts",
+          "browser": "chromium",
+          "retries": 1,
+          "durationMs": 3836
+        },
+        {
+          "testTitle": "EC018 - Price manipulation via browser DevTools before checkout",
+          "file": "desktop/ui/saucedemo/tests/migrated/ec018-edge-cases.spec.ts",
+          "browser": "chromium",
+          "retries": 1,
+          "durationMs": 4216
+        },
+        {
+          "testTitle": "EC018 - Price manipulation via browser DevTools before checkout",
+          "file": "desktop/ui/saucedemo/tests/migrated/ec018-edge-cases.spec.ts",
+          "browser": "webkit",
+          "retries": 1,
+          "durationMs": 9699
+        },
+        {
+          "testTitle": "TC039 - error_user and visual_user login functionality",
+          "file": "desktop/ui/saucedemo/tests/migrated/tc039-login.spec.ts",
+          "browser": "chromium",
+          "retries": 1,
+          "durationMs": 5494
+        },
+        {
+          "testTitle": "TC039 - error_user and visual_user login functionality",
+          "file": "desktop/ui/saucedemo/tests/migrated/tc039-login.spec.ts",
+          "browser": "webkit",
+          "retries": 1,
+          "durationMs": 9017
+        },
+        {
+          "testTitle": "TC040 - Session persists after page refresh and browser navigation",
+          "file": "desktop/ui/saucedemo/tests/migrated/tc040-login.spec.ts",
+          "browser": "webkit",
+          "retries": 1,
+          "durationMs": 8882
+        },
+        {
+          "testTitle": "TC049 - Problem user experience - verify inventory page handles image/data issues gracefully",
+          "file": "desktop/ui/saucedemo/tests/migrated/tc049-inventory.spec.ts",
+          "browser": "chromium",
+          "retries": 1,
+          "durationMs": 4496
+        },
+        {
+          "testTitle": "TC049 - Problem user experience - verify inventory page handles image/data issues gracefully",
+          "file": "desktop/ui/saucedemo/tests/migrated/tc049-inventory.spec.ts",
+          "browser": "webkit",
+          "retries": 1,
+          "durationMs": 8260
+        },
+        {
+          "testTitle": "TC053 - Cart behavior with maximum items (all 6 products added)",
+          "file": "desktop/ui/saucedemo/tests/migrated/tc053-cart.spec.ts",
+          "browser": "webkit",
+          "retries": 1,
+          "durationMs": 10362
+        },
+        {
+          "testTitle": "TC055 - Verify cart item description matches inventory page",
+          "file": "desktop/ui/saucedemo/tests/migrated/tc055-cart.spec.ts",
+          "browser": "chromium",
+          "retries": 1,
+          "durationMs": 3574
+        },
+        {
+          "testTitle": "TC055 - Verify cart item description matches inventory page",
+          "file": "desktop/ui/saucedemo/tests/migrated/tc055-cart.spec.ts",
+          "browser": "webkit",
+          "retries": 1,
+          "durationMs": 8178
+        },
+        {
+          "testTitle": "TC058 - Checkout form special character and XSS validation in name/postal fields",
+          "file": "desktop/ui/saucedemo/tests/migrated/tc058-checkout.spec.ts",
+          "browser": "webkit",
+          "retries": 1,
+          "durationMs": 10175
+        },
+        {
+          "testTitle": "TC059 - Checkout with maximum boundary values - very long strings in form fields",
+          "file": "desktop/ui/saucedemo/tests/migrated/tc059-checkout.spec.ts",
+          "browser": "chromium",
+          "retries": 1,
+          "durationMs": 4075
+        },
+        {
+          "testTitle": "TC070 - E2E journey with problem_user - validate broken product images and cart behavior throughout flow",
+          "file": "desktop/ui/saucedemo/tests/migrated/tc070-e2e-journey.spec.ts",
+          "browser": "webkit",
+          "retries": 1,
+          "durationMs": 9479
+        },
+        {
+          "testTitle": "TC073 - Performance glitch user completes full journey within acceptable thresholds",
+          "file": "desktop/ui/saucedemo/tests/migrated/tc073-e2e-journey.spec.ts",
+          "browser": "webkit",
+          "retries": 1,
+          "durationMs": 18788
         }
       ],
       "inputHealth": "healthy",
